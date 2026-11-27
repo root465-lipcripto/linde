@@ -12,4 +12,4 @@ The present MMIO bus has one synchronous request and a fixed one-cycle completio
 
 ## Name search note
 
-Searches for the exact hardware/software toolkit name did not surface a directly matching GitHub project. `Linde` is also the established name and trademark of a global industrial gases and engineering company. This is a relevant naming collision, not evidence that the project has exclusive rights to the name or that legal clearance has been completed. The company describes its business on its [official site](https://www.linde.com/about-us).
+Before creating this repository, searches for the exact hardware/software toolkit name did not surface a directly matching GitHub project. `Linde` is also the established name and trademark of a global industrial gases and engineering company. This is a relevant naming collision, not evidence that the project has exclusive rights to the name or that legal clearance has been completed. The company describes its business on its [official site](https://www.linde.com/about-us).
