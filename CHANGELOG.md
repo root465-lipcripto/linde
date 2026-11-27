@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-11-27
 
-- Add the version 1 YAML contract loader and deterministic C, SystemVerilog, Markdown, and JSON output generation.
-- Add a C17 timer and FIFO driver interface, corresponding SystemVerilog peripherals, and independent C++ reference models.
-- Add seeded timer and FIFO differential operation runs, timer scenario execution, timer VCD tracing, and a one-cycle-early interrupt mutation fixture.
+- Add versioned YAML register contracts with deterministic C, SystemVerilog, Markdown, and JSON generation.
+- Add C17 timer and FIFO drivers, synthesizable SystemVerilog peripherals, and independent C++ reference models.
+- Add seeded differential comparison, timer scenario execution and reduction, and VCD tracing for both peripherals.
+- Add a one-cycle-early timer mutation fixture with a reproducible reduced scenario.
+- Add Linux x86-64 packaging, SHA-256 verification, and measured comparison throughput for traced and untraced runs.

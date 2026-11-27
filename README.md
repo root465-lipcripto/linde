@@ -130,7 +130,7 @@ The tested host build uses Fedora 45 x86-64, GCC 16.2.1, CMake 4.3.0, Ninja 1.13
 
 This version has no APB backend, GPIO peripheral, generic scenario engine for FIFO, dedicated replay/report format, transaction JSON trace, FST output, or formal verification flow. The checked-in benchmark measurements are a reproducible baseline, not a broad benchmark study. It has not been synthesized or tested on physical hardware. Verilator uses a compiled, two-state execution model, so X/Z behavior and analog or board-level effects are outside this simulation.
 
-The public source repository is [root465-lipcripto/linde](https://github.com/root465-lipcripto/linde). The local package is a validation artifact; no binary release has been published yet.
+The public source repository is [root465-lipcripto/linde](https://github.com/root465-lipcripto/linde). Tagged binary packages are distributed through the repository's [Releases page](https://github.com/root465-lipcripto/linde/releases); the working-tree package is a separate validation artifact.
 
 ## Project references
 
