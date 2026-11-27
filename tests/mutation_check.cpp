@@ -2,6 +2,7 @@
 #include "linde/timer_mutant_sim.hpp"
 #include "linde/scenario.hpp"
 #include "linde_timer.h"
+#include "verilated.h"
 #include <iostream>
 #include <optional>
 #include <string>
@@ -60,6 +61,7 @@ std::optional<std::string> mutant_failure(const linde::Scenario &scenario) {
 }
 
 int main(int argc, char **argv) {
+    Verilated::traceEverOn(true);
     try {
         if (argc >= 3 && std::string(argv[1]) == "--reduce") {
             const auto scenario = linde::load_scenario(argv[2]);

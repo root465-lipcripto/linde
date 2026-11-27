@@ -4,6 +4,7 @@
 #include "linde/timer_sim.hpp"
 #include "linde_fifo.h"
 #include "linde_timer.h"
+#include "verilated.h"
 #include <charconv>
 #include <cstdint>
 #include <iostream>
@@ -145,6 +146,7 @@ int compare_fifo(std::uint32_t seed, std::uint32_t cases, const std::optional<st
 }
 
 int main(int argc, char **argv) {
+    Verilated::traceEverOn(true);
     try {
         if (argc == 1 || std::string_view(argv[1]) == "--help" || std::string_view(argv[1]) == "-h") { usage(); return 0; }
         if (std::string_view(argv[1]) == "--version") { std::cout << "linde " << LINDE_VERSION << '\n'; return 0; }

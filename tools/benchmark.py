@@ -34,7 +34,8 @@ def run_sample(binary: Path, device: str, seed: int, cases: int, trace: bool) ->
         result = subprocess.run(command, text=True, capture_output=True, check=False)
         elapsed = time.perf_counter() - start
         if result.returncode != 0:
-            raise RuntimeError(f"benchmark command failed ({result.returncode}): {result.stderr.strip()}")
+            details = "\n".join(part for part in (result.stdout.strip(), result.stderr.strip()) if part)
+            raise RuntimeError(f"benchmark command failed ({result.returncode}): {details}")
         if trace_path is not None and not trace_path.is_file():
             raise RuntimeError("trace-enabled run did not produce a VCD file")
         return elapsed, trace_path.stat().st_size if trace_path is not None else 0, result.stdout.strip()
