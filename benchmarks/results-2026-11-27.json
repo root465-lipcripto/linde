@@ -1,0 +1,96 @@
+{
+  "measurement": "end-to-end CLI differential comparison; process startup is included",
+  "host": {
+    "platform": "Linux-7.2.11-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "architecture": "x86_64",
+    "python": "3.15.2",
+    "compiler": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "cmake": "cmake version 4.3.0",
+    "verilator": "Verilator 5.046 2026-02-28 rev fedora-5.046"
+  },
+  "binary": "linde",
+  "build_type": "Release",
+  "method": "Each sample starts a fresh linde process. The report uses median wall time; VCD-enabled and VCD-disabled runs are measured separately. No cross-project performance claim is made.",
+  "results": [
+    {
+      "device": "timer",
+      "trace_enabled": false,
+      "cases_per_run": 100000,
+      "repeats": 5,
+      "seed": 20261127,
+      "wall_seconds_each_run": [
+        0.02139047099990421,
+        0.022613527999055805,
+        0.020929848000378115,
+        0.021024100000431645,
+        0.021258200000374927
+      ],
+      "median_wall_seconds": 0.021258200000374927,
+      "operations_per_second": 4704067.136363206,
+      "vcd_bytes_each_run": []
+    },
+    {
+      "device": "timer",
+      "trace_enabled": true,
+      "cases_per_run": 100000,
+      "repeats": 5,
+      "seed": 20261127,
+      "wall_seconds_each_run": [
+        0.09009536899975501,
+        0.09168778599996585,
+        0.0883741090001422,
+        0.08611479700084601,
+        0.08735522399911133
+      ],
+      "median_wall_seconds": 0.0883741090001422,
+      "operations_per_second": 1131553.1339596205,
+      "vcd_bytes_each_run": [
+        30855235,
+        30855235,
+        30855235,
+        30855235,
+        30855235
+      ]
+    },
+    {
+      "device": "fifo",
+      "trace_enabled": false,
+      "cases_per_run": 100000,
+      "repeats": 5,
+      "seed": 20261127,
+      "wall_seconds_each_run": [
+        0.0211852300017199,
+        0.02024869500019122,
+        0.020948488998328685,
+        0.020965478999642073,
+        0.02103720900049666
+      ],
+      "median_wall_seconds": 0.020965478999642073,
+      "operations_per_second": 4769745.542265322,
+      "vcd_bytes_each_run": []
+    },
+    {
+      "device": "fifo",
+      "trace_enabled": true,
+      "cases_per_run": 100000,
+      "repeats": 5,
+      "seed": 20261127,
+      "wall_seconds_each_run": [
+        0.08538219299953198,
+        0.08305905099950905,
+        0.0844833289993403,
+        0.09027986900036922,
+        0.08813854800064291
+      ],
+      "median_wall_seconds": 0.08538219299953198,
+      "operations_per_second": 1171204.3985629198,
+      "vcd_bytes_each_run": [
+        27266979,
+        27266979,
+        27266979,
+        27266979,
+        27266979
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+version: 1
+device: reset_overflow
+data_width: 8
+address_width: 8
+registers:
+  - name: VALUE
+    offset: 0
+    access: rw
+    reset: 256

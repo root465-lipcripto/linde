@@ -1,0 +1,23 @@
+version: 1
+device: fifo
+data_width: 32
+address_width: 8
+registers:
+  - name: STATUS
+    offset: 0x00
+    access: ro
+    reset: 1
+    fields:
+      - name: EMPTY
+        lsb: 0
+        width: 1
+      - name: FULL
+        lsb: 1
+        width: 1
+      - name: OCCUPANCY
+        lsb: 16
+        width: 16
+  - name: DATA
+    offset: 0x04
+    access: rw
+    reset: 0

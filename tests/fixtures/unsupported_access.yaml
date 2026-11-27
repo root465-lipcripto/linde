@@ -1,0 +1,9 @@
+version: 1
+device: invalid_access
+data_width: 32
+address_width: 8
+registers:
+  - name: VALUE
+    offset: 0
+    access: read_write
+    reset: 0

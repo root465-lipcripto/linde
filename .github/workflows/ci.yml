@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build verilator libyaml-cpp-dev clang
+      - name: Configure, build, and test Debug
+        env:
+          CC: ${{ matrix.compiler == 'clang' && 'clang' || 'gcc' }}
+          CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
+        run: |
+          cmake --preset debug
+          cmake --build --preset debug --parallel 2
+          ctest --preset debug
+      - name: Configure, build, and test Release
+        env:
+          CC: ${{ matrix.compiler == 'clang' && 'clang' || 'gcc' }}
+          CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
+        run: |
+          cmake --preset release
+          cmake --build --preset release --parallel 2
+          ctest --preset release
+      - name: Lint SystemVerilog
+        run: |
+          verilator --lint-only -Wall -Irtl/timer --top-module timer_peripheral rtl/timer/timer_peripheral.sv
+          verilator --lint-only -Wall -Irtl/fifo --top-module fifo_peripheral rtl/fifo/fifo_peripheral.sv
+          verilator --lint-only -Wall --top-module timer_compare_early tests/mutations/timer_compare_early.sv
+      - name: Build and run sanitizer checks
+        env:
+          CC: ${{ matrix.compiler == 'clang' && 'clang' || 'gcc' }}
+          CXX: ${{ matrix.compiler == 'clang' && 'clang++' || 'g++' }}
+        run: |
+          cmake -S . -B build/sanitize -G Ninja -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_C_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer' \
+            -DCMAKE_CXX_FLAGS='-fsanitize=address,undefined -fno-omit-frame-pointer' \
+            -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined'
+          cmake --build build/sanitize --parallel 2
+          ctest --test-dir build/sanitize --output-on-failure
+      - name: Measure comparison throughput
+        run: python3 tools/benchmark.py --binary build/release/linde --cases 100000 --repeats 3 --output build/benchmark-results.json
+      - name: Build and verify Linux package
+        run: python3 tools/package.py --binary build/release/linde --mutation-binary build/release/linde_mutation_check --output-dir build/package
+      - name: Verify extracted package
+        run: python3 tools/check_package.py --archive build/package/linde-0.1.0-linux-x86_64.tar.gz --checksums build/package/SHA256SUMS
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linde-linux-x86_64-${{ matrix.compiler }}
+          path: |
+            build/package/linde-0.1.0-linux-x86_64.tar.gz
+            build/package/SHA256SUMS
+            build/benchmark-results.json
+          if-no-files-found: error

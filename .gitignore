@@ -1,0 +1,7 @@
+/build/
+/out/
+*.vcd
+*.fst
+/failures/
+__pycache__/
+*.pyc

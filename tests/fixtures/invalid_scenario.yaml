@@ -1,0 +1,5 @@
+version: 1
+device: timer
+steps:
+  - reset: true
+  - execute: "unexpected operations are rejected before reset runs"

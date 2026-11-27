@@ -1,0 +1,7 @@
+version: 1
+device: timer
+steps:
+  - reset: true
+  - write: {register: COMPARE, value: 1}
+  - driver: {operation: start}
+  - driver: {operation: read_counter}

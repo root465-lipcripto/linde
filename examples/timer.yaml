@@ -1,0 +1,12 @@
+version: 1
+device: timer
+steps:
+  - reset: true
+  - write: {register: COMPARE, value: 2}
+  - driver: {operation: start}
+  - tick: 2
+  - expect_irq: false
+  - tick: 1
+  - expect_irq: true
+  - driver: {operation: ack_irq}
+  - expect_irq: false
