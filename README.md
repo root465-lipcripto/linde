@@ -99,7 +99,7 @@ python3 tools/benchmark.py --binary build/release/linde \
   --output build/benchmark-results.json
 ```
 
-The checked-in [`benchmark results`](benchmarks/results-2026-11-27.json) were measured on Fedora 45 x86-64 with GCC 16.2.1, CMake 4.3.0, and Verilator 5.046. Median rates were 4.70 million timer operations/s and 4.77 million FIFO operations/s without tracing, and 1.13 million timer operations/s and 1.17 million FIFO operations/s with VCD enabled. Each sample runs 100,000 operations and results are medians of five fresh processes. These figures describe this host and build only; they are not comparisons against other tools.
+The checked-in [`benchmark results`](benchmarks/results-2026-11-27.json) were measured on Fedora 45 x86-64 with GCC 16.2.1, CMake 4.3.0, and Verilator 5.046. Median rates were 4.93 million timer operations/s and 4.83 million FIFO operations/s without tracing, and 1.19 million timer operations/s and 1.21 million FIFO operations/s with VCD enabled. Each sample runs 100,000 operations and results are medians of five fresh processes. These figures describe this host and build only; they are not comparisons against other tools.
 
 ## Binary package
 
