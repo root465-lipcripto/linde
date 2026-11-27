@@ -105,7 +105,7 @@ The checked-in [`benchmark results`](benchmarks/results-2026-11-27.json) were me
 
 `tools/package.py` assembles the Linux x86-64 Release binary, its precompiled timer and FIFO models, required YAML runtime library, contracts, examples, RTL sources, headers, license, and documentation. The package includes `linde_mutation_check` as a test-fixture demonstration. It does not require Verilator at runtime; rebuilding after adding a peripheral does require Verilator and the development dependencies.
 
-The package requires x86-64 Linux with glibc 2.38 or newer, a host `libstdc++` providing `GLIBCXX_3.4.32` and `CXXABI_1.3.15`, and `libatomic`. The `bin/linde` launcher loads the bundled yaml-cpp 0.8 library. `tools/package.py` writes `linde-0.1.0-linux-x86_64.tar.gz` and a matching `SHA256SUMS`, refuses to overwrite them, and accepts the YAML library path explicitly. This is a locally built package; no public binary release is available yet.
+The package requires x86-64 Linux, glibc and `libstdc++` symbol versions determined from the exact executable, plus host `libatomic`; `README-PACKAGE.txt` lists the minimum versions. The `bin/linde` launcher loads the bundled yaml-cpp 0.8 library. `tools/package.py` writes `linde-0.1.0-linux-x86_64.tar.gz` and a matching `SHA256SUMS`, refuses to overwrite them, and accepts the YAML library path explicitly.
 
 ## Mutation fixture
 

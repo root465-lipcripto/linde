@@ -51,6 +51,17 @@ def locate_yaml_license() -> Path | None:
     return next((candidate for candidate in candidates if candidate.is_file()), None)
 
 
+def required_symbol_version(binary: Path, namespace: str) -> str:
+    result = subprocess.run(["readelf", "--version-info", str(binary)], text=True, capture_output=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"readelf could not inspect {binary}: {result.stderr.strip()}")
+    versions = re.findall(rf"{re.escape(namespace)}([0-9]+(?:\.[0-9]+)+)", result.stdout)
+    if not versions:
+        raise RuntimeError(f"could not find a {namespace} requirement in {binary}")
+    version = max(set(versions), key=lambda value: tuple(int(part) for part in value.split(".")))
+    return namespace + version
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1])
@@ -79,6 +90,9 @@ def main() -> int:
         parser.error(f"refusing to overwrite package output in {output_dir}")
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    glibc_version = required_symbol_version(binary, "GLIBC_")
+    glibcxx_version = required_symbol_version(binary, "GLIBCXX_")
+    cxxabi_version = required_symbol_version(binary, "CXXABI_")
     with tempfile.TemporaryDirectory(prefix="linde-package-") as temporary:
         stage = Path(temporary) / "linde-0.1.0"
         (stage / "bin").mkdir(parents=True)
@@ -118,8 +132,9 @@ def main() -> int:
             "bin/linde supplies the bundled yaml-cpp library path. The package also "
             "contains linde_mutation_check as a test fixture demonstration, not as a "
             "supported end-user subcommand.\n\n"
-            "Runtime requirements: x86-64 Linux, glibc 2.38 or newer, libstdc++ "
-            "providing GLIBCXX_3.4.32, CXXABI_1.3.15, and libatomic from the host. "
+            f"Runtime requirements: x86-64 Linux, {glibc_version} or newer, host "
+            f"libstdc++ providing {glibcxx_version} and {cxxabi_version}, and "
+            "libatomic. "
             "yaml-cpp 0.8 is bundled. No Verilator is needed "
             "to run the precompiled timer and FIFO models.\n\n"
             "The Verilator RTL sources, contracts, examples, headers, and documentation "
